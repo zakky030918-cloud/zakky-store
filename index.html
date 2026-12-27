@@ -2,77 +2,131 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zakky Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Zakky Store — Jual Beli Akun FF</title>
 <style>
-body{font-family:sans-serif;margin:16px;background:#f5f5f5}
-input,textarea,button{width:100%;padding:12px;margin:6px 0;box-sizing:border-box;font-size:16px}
-button{background:#16a34a;color:#fff;border:0;border-radius:8px}
-.kartu{background:#fff;padding:12px;margin:10px 0;border-radius:10px}
-.kartu img{width:100%;border-radius:8px}
-.hapus{background:#dc2626}
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#192740;--gold:#ffca55;--text:#f4f7fb;--muted:#a8b4c7;--line:#293851;--green:#20c879}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(circle at top right,#1d3454 0,#0b1220 42%);color:var(--text)}
+header{padding:22px 18px 16px;border-bottom:1px solid var(--line);background:#0b1220dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.wrap{max-width:1100px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;font-size:22px;letter-spacing:1px}.brand span{color:var(--gold)}.tag{font-size:12px;color:var(--muted);margin-top:4px}
+button,.btn{border:0;border-radius:12px;padding:11px 15px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.admin-btn{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.hero{padding:42px 18px 26px}.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.05;margin:0 0 12px}.hero h1 span{color:var(--gold)}.hero p{color:var(--muted);max-width:600px;line-height:1.6;margin:0}
+.toolbar{display:flex;gap:10px;padding:0 18px 20px;flex-wrap:wrap}.toolbar input{flex:1;min-width:190px}.toolbar select{min-width:170px;flex:1;padding:12px;border-radius:11px;border:1px solid var(--line);background:#0d1728;color:var(--text);font:inherit}
+input,textarea{width:100%;padding:12px 13px;border-radius:11px;border:1px solid var(--line);background:#0d1728;color:var(--text);outline:none;font:inherit}
+input:focus,textarea:focus{border-color:var(--gold)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding:0 18px 40px}
+.card{background:linear-gradient(160deg,#17263d,#101a2b);border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 12px 30px #0003}
+.photo{height:180px;background:#0a1322;display:flex;align-items:center;justify-content:center;color:var(--muted);overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}
+.info{padding:15px}.info h3{margin:0 0 8px;font-size:18px}.desc{font-size:13px;color:var(--muted);min-height:34px;line-height:1.45;white-space:pre-wrap}.price{font-size:21px;font-weight:900;color:var(--gold);margin:12px 0}
+.buy{background:var(--green);color:#062416;width:100%}.delete{background:#532b35;color:#ffdce2;width:100%;margin-top:8px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:35px 10px;border:1px dashed var(--line);border-radius:16px}
+footer{text-align:center;padding:24px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal.show{display:flex}.box{width:min(480px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;max-height:90vh;overflow:auto}.box h2{margin:0 0 15px}.field{margin:12px 0}.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}.field select{width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);background:#0d1728;color:var(--text);font:inherit}.actions{display:flex;gap:9px;margin-top:16px}.primary{background:var(--gold);color:#261900;flex:1}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);flex:1}.hint{font-size:12px;color:var(--muted);line-height:1.5}
+@media(max-width:520px){header{padding:16px}.brand{font-size:18px}.hero{padding-top:32px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-left:12px;padding-right:12px}.photo{height:125px}.info{padding:11px}.info h3{font-size:15px}.price{font-size:17px}.buy{font-size:12px;padding:10px 6px}.toolbar{padding-left:12px;padding-right:12px}}
 </style>
 </head>
 <body>
-<h1>Zakky Store</h1>
-<h3>Tambah Produk</h3>
-<input id="nama" placeholder="Nama produk">
-<input id="harga" type="number" placeholder="Harga">
-<textarea id="spek" placeholder="Spek produk"></textarea>
-<input id="foto" placeholder="Link foto (boleh kosong)">
-<button id="btnTambah">Tambah Produk</button>
-<h3>Daftar Produk</h3>
-<div id="daftar">Memuat...</div>
+<header><div class="wrap top"><div><div class="brand">ZAKKY <span>STORE</span></div><div class="tag">Jual beli akun Free Fire</div></div><button class="admin-btn" onclick="openAdmin()">🔐 Admin</button></div></header>
+<section class="wrap hero"><h1>Cari akun FF<br><span>impianmu di sini.</span></h1><p>Pilih akun yang tersedia, lihat detailnya, lalu hubungi admin melalui WhatsApp untuk bertanya atau membeli.</p></section>
+<div class="wrap toolbar"><input id="search" placeholder="Cari akun..." oninput="render()"><select id="specSort" onchange="render()"><option value="">Semua spek</option><option value="asc">Spek: Jelata → Sultan</option><option value="desc">Spek: Sultan → Jelata</option></select><select id="priceSort" onchange="render()"><option value="">Urutan harga</option><option value="asc">Harga: Murah → Mahal</option><option value="desc">Harga: Mahal → Murah</option></select></div>
+<main class="wrap grid" id="products"><div class="empty">Memuat produk...</div></main>
+<footer>© <span id="year"></span> Zakky Store • Utamakan transaksi dengan teliti dan aman.</footer>
+
+<div class="modal" id="loginModal"><div class="box"><h2>🔐 Masuk Admin</h2><p class="hint">Masukkan PIN admin untuk mengelola daftar akun.</p><div class="field"><label>PIN admin</label><input id="pin" type="password" placeholder="Masukkan PIN"></div><div class="actions"><button class="secondary" onclick="closeModal('loginModal')">Batal</button><button class="primary" onclick="login()">Masuk</button></div></div></div>
+
+<div class="modal" id="editorModal"><div class="box"><h2>➕ Tambah akun</h2><div class="field"><label>Nama / judul akun</label><input id="pname" placeholder="Contoh: Akun FF Sultan"></div><div class="field"><label>Harga (Rp)</label><input id="pprice" type="number" min="0" placeholder="150000"></div><div class="field"><label>Spek akun</label><select id="pspec"><option value="Jelata">Jelata</option><option value="Menengah">Menengah</option><option value="Sultan">Sultan</option></select></div><div class="field"><label>Deskripsi akun</label><textarea id="pdesc" rows="3" placeholder="Isi detail akun secara jujur..."></textarea></div><div class="field"><label>Foto akun</label><input id="pimage" type="file" accept="image/*"></div><div class="actions"><button class="secondary" onclick="closeModal('editorModal')">Batal</button><button class="primary" id="btnPasang" onclick="addProduct()">Pasang akun</button></div><p class="hint">Foto otomatis diperkecil lalu disimpan ke database.</p></div></div>
 <script>
-var API='https://rwwmuxaxfjxymdsrgfhx.supabase.co/rest/v1/produk';
-var KEY='sb_publishable_vnpkuOom5ENNKxPwzpsPpg_Vb4e3Wgz';
-var H={'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'};
-
-function muat(){
-  fetch(API+'?select=*&order=id.desc',{headers:H})
-  .then(function(r){return r.text();})
-  .then(function(t){
-    var data;
-    try{data=JSON.parse(t);}catch(e){document.getElementById('daftar').textContent='Error: '+t;return;}
-    if(!Array.isArray(data)){document.getElementById('daftar').textContent='Error: '+t;return;}
-    if(!data.length){document.getElementById('daftar').textContent='Belum ada produk.';return;}
-    var html='';
-    data.forEach(function(p){
-      html+='<div class="kartu">';
-      if(p.foto_url) html+='<img src="'+p.foto_url+'">';
-      html+='<h4>'+p.nama+'</h4><p>Rp'+Number(p.harga).toLocaleString('id-ID')+'</p>';
-      if(p.spek) html+='<p>'+p.spek+'</p>';
-      html+='<button class="hapus" onclick="hapus('+p.id+')">Hapus</button></div>';
-    });
-    document.getElementById('daftar').innerHTML=html;
-  })
-  .catch(function(e){document.getElementById('daftar').textContent='Error: '+e.message;});
+const ADMIN_PIN="ZAKKYSTOREKING";
+const WHATSAPP_NUMBER="6285712806030";
+const API="https://rwwmuxaxfjxymdsrgfhx.supabase.co/rest/v1/produk";
+const KEY="sb_publishable_vnpkuOom5ENNKxPwzpsPpg_Vb4e3Wgz";
+const H={"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json"};
+let isAdmin=false;
+let products=[];
+function money(n){const v=Number(n)||0;if(v>=1000){return "Rp"+new Intl.NumberFormat("id-ID",{maximumFractionDigits:1}).format(v/1000)+"K";}return "Rp"+new Intl.NumberFormat("id-ID").format(v);}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function load(){
+ try{
+  const r=await fetch(API+"?select=*&order=id.desc",{headers:H});
+  const data=await r.json();
+  if(!Array.isArray(data))throw new Error(JSON.stringify(data));
+  products=data.map(p=>{
+   const parts=String(p.spek||"").split("\n");
+   const tiers=["Jelata","Menengah","Sultan"];
+   const spec=tiers.includes(parts[0])?parts[0]:"Jelata";
+   const desc=tiers.includes(parts[0])?parts.slice(1).join("\n"):String(p.spek||"");
+   return{id:p.id,name:p.nama,price:p.harga,spec:spec,desc:desc,image:p.foto_url};
+  });
+ }catch(e){document.getElementById("products").innerHTML='<div class="empty">Gagal memuat: '+safe(e.message)+'</div>';return;}
+ render();
 }
-
-function hapus(id){
-  if(!confirm('Hapus produk ini?'))return;
-  fetch(API+'?id=eq.'+id,{method:'DELETE',headers:H}).then(muat);
+function render(){
+ const q=(document.getElementById("search").value||"").toLowerCase();
+ const tier={Jelata:0,Menengah:1,Sultan:2};
+ let list=products.filter(p=>(p.name+" "+p.desc+" "+p.spec).toLowerCase().includes(q));
+ const ss=document.getElementById("specSort").value,ps=document.getElementById("priceSort").value;
+ if(ss)list.sort((a,b)=>(tier[a.spec]-tier[b.spec])*(ss==="asc"?1:-1));
+ if(ps)list.sort((a,b)=>(Number(a.price)-Number(b.price))*(ps==="asc"?1:-1));
+ const root=document.getElementById("products");
+ if(!list.length){root.innerHTML='<div class="empty">Belum ada akun yang cocok. Silakan cek lagi nanti.</div>';return;}
+ root.innerHTML=list.map(p=>`<article class="card"><div class="photo">${p.image?`<img src="${p.image}" alt="${safe(p.name)}">`:"Foto akun belum tersedia"}</div><div class="info"><h3>${safe(p.name)}</h3><div class="desc"><b>Spek: ${safe(p.spec)}</b><br>${safe(p.desc||"Hubungi admin untuk detail akun.")}</div><div class="price">${money(p.price)}</div><a class="btn buy" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Halo Zakky Store, saya tertarik dengan "+p.name+" seharga "+money(p.price)+". Apakah masih tersedia?")}" target="_blank" rel="noopener">Beli via WhatsApp</a>${isAdmin?`<button class="delete" onclick="removeProduct(${p.id})">Hapus produk</button>`:""}</div></article>`).join("");
 }
-
-document.getElementById('btnTambah').onclick=function(){
-  var nama=document.getElementById('nama').value.trim();
-  var harga=Number(document.getElementById('harga').value);
-  var spek=document.getElementById('spek').value.trim();
-  var foto=document.getElementById('foto').value.trim()||null;
-  if(!nama||!harga||!spek){alert('Nama, harga, dan spek wajib diisi');return;}
-  fetch(API,{method:'POST',headers:H,body:JSON.stringify({nama:nama,harga:harga,spek:spek,foto_url:foto})})
-  .then(function(r){
-    if(!r.ok){return r.text().then(function(t){alert('Gagal: '+t);});}
-    document.getElementById('nama').value='';
-    document.getElementById('harga').value='';
-    document.getElementById('spek').value='';
-    document.getElementById('foto').value='';
-    muat();
-  })
-  .catch(function(e){alert('Gagal: '+e.message);});
-};
-
-muat();
+function openAdmin(){if(isAdmin){document.getElementById("editorModal").classList.add("show");}else{document.getElementById("loginModal").classList.add("show");}}
+function closeModal(id){document.getElementById(id).classList.remove("show");}
+function login(){
+ if(document.getElementById("pin").value===ADMIN_PIN){isAdmin=true;closeModal("loginModal");document.getElementById("pin").value="";document.getElementById("editorModal").classList.add("show");render();}
+ else alert("PIN salah.");
+}
+function addProduct(){
+ if(!isAdmin)return;
+ const name=document.getElementById("pname").value.trim(),price=document.getElementById("pprice").value,spec=document.getElementById("pspec").value,desc=document.getElementById("pdesc").value.trim(),file=document.getElementById("pimage").files[0];
+ if(!name||!price||Number(price)<0){alert("Isi nama akun dan harga dengan benar.");return;}
+ const finish=async image=>{
+  const btn=document.getElementById("btnPasang");btn.disabled=true;btn.textContent="Menyimpan...";
+  try{
+   const r=await fetch(API,{method:"POST",headers:H,body:JSON.stringify({nama:name,harga:Number(price),spek:spec+"\n"+desc,foto_url:image||"https://placehold.co/600x400",crated_at:new Date().toISOString()})});
+   if(!r.ok)throw new Error(await r.text());
+   closeModal("editorModal");
+   document.getElementById("pname").value="";document.getElementById("pprice").value="";document.getElementById("pdesc").value="";document.getElementById("pspec").value="Jelata";document.getElementById("pimage").value="";
+   await load();
+   alert("Akun berhasil dipasang.");
+  }catch(e){alert("Gagal: "+e.message);}
+  btn.disabled=false;btn.textContent="Pasang akun";
+ };
+ if(file){
+  if(!file.type.startsWith("image/")){alert("Pilih file gambar yang valid.");return;}
+  const reader=new FileReader();
+  reader.onerror=()=>alert("Foto gagal dibaca.");
+  reader.onload=()=>{
+   const img=new Image();
+   img.onerror=()=>alert("Foto tidak bisa diproses. Coba JPG atau PNG.");
+   img.onload=()=>{
+    const maxSide=900,scale=Math.min(1,maxSide/Math.max(img.width,img.height));
+    const canvas=document.createElement("canvas");
+    canvas.width=Math.max(1,Math.round(img.width*scale));
+    canvas.height=Math.max(1,Math.round(img.height*scale));
+    canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+    let q=0.72,out=canvas.toDataURL("image/jpeg",q);
+    while(out.length>400000&&q>0.35){q-=0.08;out=canvas.toDataURL("image/jpeg",q);}
+    finish(out);
+   };
+   img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+ }else finish("");
+}
+async function removeProduct(id){
+ if(!isAdmin)return;
+ if(!confirm("Hapus akun ini dari daftar?"))return;
+ try{
+  const r=await fetch(API+"?id=eq."+id,{method:"DELETE",headers:H});
+  if(!r.ok)throw new Error(await r.text());
+  await load();
+ }catch(e){alert("Gagal hapus: "+e.message);}
+}
+document.getElementById("year").textContent=new Date().getFullYear();
+load();
 </script>
 </body>
 </html>
