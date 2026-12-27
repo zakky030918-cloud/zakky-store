@@ -18,6 +18,7 @@ button{background:#16a34a;color:#fff;border:0;border-radius:8px}
 <h3>Tambah Produk</h3>
 <input id="nama" placeholder="Nama produk">
 <input id="harga" type="number" placeholder="Harga">
+<textarea id="spek" placeholder="Spek produk"></textarea>
 <input id="foto" placeholder="Link foto (boleh kosong)">
 <button id="btnTambah">Tambah Produk</button>
 <h3>Daftar Produk</h3>
@@ -40,6 +41,7 @@ function muat(){
       html+='<div class="kartu">';
       if(p.foto_url) html+='<img src="'+p.foto_url+'">';
       html+='<h4>'+p.nama+'</h4><p>Rp'+Number(p.harga).toLocaleString('id-ID')+'</p>';
+      if(p.spek) html+='<p>'+p.spek+'</p>';
       html+='<button class="hapus" onclick="hapus('+p.id+')">Hapus</button></div>';
     });
     document.getElementById('daftar').innerHTML=html;
@@ -55,13 +57,15 @@ function hapus(id){
 document.getElementById('btnTambah').onclick=function(){
   var nama=document.getElementById('nama').value.trim();
   var harga=Number(document.getElementById('harga').value);
+  var spek=document.getElementById('spek').value.trim();
   var foto=document.getElementById('foto').value.trim()||null;
-  if(!nama||!harga){alert('Nama dan harga wajib diisi');return;}
-  fetch(API,{method:'POST',headers:H,body:JSON.stringify({nama:nama,harga:harga,foto_url:foto})})
+  if(!nama||!harga||!spek){alert('Nama, harga, dan spek wajib diisi');return;}
+  fetch(API,{method:'POST',headers:H,body:JSON.stringify({nama:nama,harga:harga,spek:spek,foto_url:foto})})
   .then(function(r){
     if(!r.ok){return r.text().then(function(t){alert('Gagal: '+t);});}
     document.getElementById('nama').value='';
     document.getElementById('harga').value='';
+    document.getElementById('spek').value='';
     document.getElementById('foto').value='';
     muat();
   })
