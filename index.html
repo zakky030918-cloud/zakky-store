@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zakky Store</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body{font-family:sans-serif;margin:16px;background:#f5f5f5}
+input,textarea,button{width:100%;padding:12px;margin:6px 0;box-sizing:border-box;font-size:16px}
+button{background:#16a34a;color:#fff;border:0;border-radius:8px}
+.kartu{background:#fff;padding:12px;margin:10px 0;border-radius:10px}
+.kartu img{width:100%;border-radius:8px}
+.hapus{background:#dc2626}
+</style>
+</head>
+<body>
+<h1>Zakky Store</h1>
+
+<h3>Tambah Produk</h3>
+<input id="nama" placeholder="Nama produk">
+<input id="harga" type="number" placeholder="Harga">
+<textarea id="spek" placeholder="Spek / deskripsi"></textarea>
+<input id="foto" placeholder="Link foto (boleh kosong)">
+<button onclick="tambah()">Tambah Produk</button>
+
+<h3>Daftar Produk</h3>
+<div id="daftar">Memuat...</div>
+
+<script>
+const supabase = window.supabase.createClient(
+  'https://rwwmuxaxfjxymdsrgfhx.supabase.co',
+  'sb_publishable_vnpkuOom5ENNKxPwzpsPpg_Vb4e3Wgz'
+);
+
+async function muat(){
+  const {data, error} = await supabase.from('produk').select('*').order('id',{ascending:false});
+  const el = document.getElementById('daftar');
+  if(error){ el.textContent = 'Error: ' + error.message; return; }
+  if(!data.length){ el.textContent = 'Belum ada produk.'; return; }
+  el.innerHTML = data.map(p => `
+    <div class="kartu">
+      ${p.foto_url ? `<img src="${p.foto_url}">` : ''}
+      <h4>${p.nama}</h4>
+      <p>Rp${Number(p.harga).toLocaleString('id-ID')}</p>
+      <p>${p.spek || ''}</p>
+      <button class="hapus" onclick="hapus(${p.id})">Hapus</button>
+    </div>`).join('');
+}
+
+async function tambah(){
+  const nama = document.getElementById('nama').value.trim();
+  const harga = Number(document.getElementById('harga').value);
+  const spek = document.getElementById('spek').value.trim() || null;
+  const foto_url = document.getElementById('foto').value.trim() || null;
+  if(!nama || !harga){ alert('Nama dan harga wajib diisi'); return; }
+  const {error} = await supabase.from('produk').insert({nama, harga, spek, foto_url});
+  if(error){ alert('Gagal: ' + error.message); return; }
+  document.getElementById('nama').value='';
+  document.getElementById('harga').value='';
+  document.getElementById('spek').value='';
+  document.getElementById('foto').value='';
+  muat();
+}
+
+async function hapus(id){
+  if(!confirm('Hapus produk ini?')) return;
+  const {error} = await supabase.from('produk').delete().eq('id', id);
+  if(error){ alert('Gagal: ' + error.message); return; }
+  muat();
+}
+
+muat();
+</script>
+</body>
+</html>
